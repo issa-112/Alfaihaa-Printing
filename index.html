@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alfaihaa Printing — دعاية · طباعة · أعمال بلاستيك</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;500;700;900&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#151209;
+    --ink-2:#1e1a10;
+    --paper:#f2ead6;
+    --paper-2:#e7dcbf;
+    --stamp:#b01f2e;
+    --cyan:#00a9e0;
+    --magenta:#e5007e;
+    --yellow:#f4d900;
+    --muted:#8d8368;
+    --muted-dark:#5a5340;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+
+  body{
+    background:var(--ink);
+    background-image:
+      radial-gradient(circle at 15% 20%, rgba(255,255,255,0.025), transparent 40%),
+      radial-gradient(circle at 85% 80%, rgba(255,255,255,0.02), transparent 40%);
+    min-height:100vh;
+    font-family:'Noto Kufi Arabic', sans-serif;
+    color:var(--paper);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:32px 16px;
+    position:relative;
+    overflow-x:hidden;
+  }
+
+  /* crop marks — corner registration marks like on a print proof sheet */
+  .crop{
+    position:fixed;
+    width:22px;
+    height:22px;
+    border-color:rgba(242,234,214,0.35);
+    z-index:2;
+  }
+  .crop.tl{top:18px;left:18px;border-top:1px solid;border-right:1px solid;}
+  .crop.tr{top:18px;right:18px;border-top:1px solid;border-left:1px solid;}
+  .crop.bl{bottom:18px;left:18px;border-bottom:1px solid;border-right:1px solid;}
+  .crop.br{bottom:18px;right:18px;border-bottom:1px solid;border-left:1px solid;}
+
+  .sheet{
+    width:100%;
+    max-width:420px;
+    position:relative;
+    z-index:1;
+  }
+
+  /* registration mark badge */
+  .reg{
+    width:34px;height:34px;
+    margin:0 auto 22px;
+    border-radius:50%;
+    border:1.5px solid rgba(242,234,214,0.5);
+    position:relative;
+    opacity:0.75;
+  }
+  .reg::before,.reg::after{
+    content:'';
+    position:absolute;
+    background:rgba(242,234,214,0.5);
+  }
+  .reg::before{ width:1.5px; height:34px; top:0; left:50%; transform:translateX(-50%);}
+  .reg::after{ width:34px; height:1.5px; left:0; top:50%; transform:translateY(-50%);}
+
+  .card{
+    background:var(--paper);
+    color:var(--ink);
+    border-radius:6px;
+    padding:38px 28px 30px;
+    text-align:center;
+    box-shadow:0 30px 60px -20px rgba(0,0,0,0.6), 0 0 0 1px rgba(0,0,0,0.04);
+    position:relative;
+    animation:drop 0.5s cubic-bezier(.2,.8,.2,1) both;
+  }
+
+  @keyframes drop{
+    from{opacity:0; transform:translateY(14px) scale(0.98);}
+    to{opacity:1; transform:translateY(0) scale(1);}
+  }
+
+  .logo-wrap{
+    width:96px;height:96px;
+    margin:0 auto 18px;
+    border-radius:50%;
+    overflow:hidden;
+    border:3px solid var(--paper);
+    outline:1px solid rgba(0,0,0,0.08);
+    box-shadow:0 8px 20px -8px rgba(0,0,0,0.35);
+  }
+  .logo-wrap img{width:100%;height:100%;object-fit:cover;display:block;}
+
+  .brand-stamp{
+    display:inline-block;
+    font-family:'Oswald', sans-serif;
+    font-weight:700;
+    font-size:12px;
+    letter-spacing:0.22em;
+    color:var(--stamp);
+    border:1.5px solid var(--stamp);
+    border-radius:3px;
+    padding:4px 12px;
+    text-transform:uppercase;
+    transform:rotate(-2deg);
+    margin-bottom:16px;
+  }
+
+  h1{
+    font-size:26px;
+    font-weight:900;
+    margin:0 0 10px;
+    color:var(--ink);
+    line-height:1.3;
+  }
+
+  .services{
+    font-size:13.5px;
+    font-weight:700;
+    color:var(--muted-dark);
+    letter-spacing:0.01em;
+    margin:0 0 16px;
+  }
+
+  .desc{
+    font-size:14.5px;
+    color:var(--muted-dark);
+    line-height:1.9;
+    margin:0 0 28px;
+    font-weight:500;
+  }
+
+  .links{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+  }
+
+  .link{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    background:var(--paper-2);
+    border:1px solid rgba(0,0,0,0.06);
+    border-radius:5px;
+    padding:15px 18px;
+    text-decoration:none;
+    color:var(--ink);
+    font-weight:700;
+    font-size:15.5px;
+    position:relative;
+    transition:transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+  }
+  .link:hover, .link:focus-visible{
+    background:#dfd3ae;
+    transform:translateY(1px) scale(0.99);
+    box-shadow:inset 0 0 0 1px rgba(0,0,0,0.08);
+  }
+  .link:focus-visible{ outline:2px solid var(--stamp); outline-offset:2px; }
+
+  .icon{
+    width:38px;height:38px;
+    flex-shrink:0;
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    color:#fff;
+  }
+  .icon.wa{background:#25D366;}
+  .icon.ig{background:linear-gradient(135deg,#f9ce34,#ee2a7b,#6228d7);}
+  .icon.fb{background:#1877F2;}
+  .icon svg{width:19px;height:19px;}
+
+  .link-text{flex:1; text-align:right;}
+  .link-sub{
+    display:block;
+    font-size:11.5px;
+    font-weight:500;
+    color:var(--muted);
+    margin-top:2px;
+  }
+
+  .arrow{color:var(--muted); font-size:13px;}
+
+  .footer-note{
+    text-align:center;
+    font-size:11px;
+    color:rgba(242,234,214,0.4);
+    margin-top:22px;
+    letter-spacing:0.05em;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .card{animation:none;}
+    .link{transition:none;}
+  }
+</style>
+</head>
+<body>
+
+  <div class="crop tl"></div>
+  <div class="crop tr"></div>
+  <div class="crop bl"></div>
+  <div class="crop br"></div>
+
+  <div class="sheet">
+    <div class="reg"></div>
+
+    <div class="card">
+      <div class="logo-wrap">
+        <img src="https://i.ibb.co/ZpwksDGF/In-Shot-20260705-063832643.png" alt="شعار الفيحاء">
+      </div>
+
+      <div class="brand-stamp">Alfaihaa Printing</div>
+
+      <h1>الفيحاء للدعاية والطباعة</h1>
+      <p class="services">دعاية · طباعة · أعمال بلاستيك</p>
+      <p class="desc">متواجدون على فيسبوك، إنستغرام، وواتساب<br>للتواصل والاستفسار عن خدماتنا</p>
+
+      <div class="links">
+        <a class="link" href="https://wa.me/963944076920" target="_blank" rel="noopener">
+          <span class="icon wa">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.29-1.39a9.9 9.9 0 0 0 4.75 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.86 9.86 0 0 0 12.04 2zm5.8 14.13c-.24.68-1.4 1.3-1.93 1.38-.49.08-1.11.11-1.79-.11-.41-.13-.94-.31-1.62-.6-2.85-1.23-4.71-4.12-4.85-4.31-.14-.19-1.16-1.54-1.16-2.94s.73-2.09.99-2.37c.26-.28.56-.35.75-.35.19 0 .38 0 .54.01.17.01.41-.07.64.49.24.57.81 1.97.88 2.11.07.14.11.3.02.49-.09.19-.14.3-.28.46-.14.16-.29.36-.42.48-.14.14-.28.29-.12.56.16.28.71 1.17 1.53 1.9 1.05.94 1.94 1.23 2.21 1.37.28.14.44.12.6-.07.16-.19.68-.79.87-1.06.19-.28.37-.23.62-.14.26.09 1.63.77 1.91.91.28.14.47.21.54.33.07.12.07.68-.17 1.36z"/></svg>
+          </span>
+          <span class="link-text">واتساب<span class="link-sub">راسلنا مباشرة</span></span>
+          <span class="arrow">‹</span>
+        </a>
+
+        <a class="link" href="https://www.instagram.com/alfaihaa_printing?utm_source=qr&igsh=cHE0cGQ4MjQwd255" target="_blank" rel="noopener">
+          <span class="icon ig">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.2c3.2 0 3.58.01 4.85.07 1.17.05 1.97.24 2.43.4a4.9 4.9 0 0 1 1.77 1.15 4.9 4.9 0 0 1 1.15 1.77c.16.46.35 1.26.4 2.43.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.24 1.97-.4 2.43a4.9 4.9 0 0 1-1.15 1.77 4.9 4.9 0 0 1-1.77 1.15c-.46.16-1.26.35-2.43.4-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.97-.24-2.43-.4a4.9 4.9 0 0 1-1.77-1.15 4.9 4.9 0 0 1-1.15-1.77c-.16-.46-.35-1.26-.4-2.43C2.21 15.58 2.2 15.2 2.2 12s.01-3.58.07-4.85c.05-1.17.24-1.97.4-2.43a4.9 4.9 0 0 1 1.15-1.77A4.9 4.9 0 0 1 5.59 1.8c.46-.16 1.26-.35 2.43-.4C9.29 1.34 9.67 1.33 12 1.33m0 2.16c-3.15 0-3.5.01-4.73.07-.96.04-1.48.2-1.82.34-.46.18-.78.39-1.13.74-.35.35-.56.67-.74 1.13-.14.34-.3.86-.34 1.82-.06 1.23-.07 1.58-.07 4.73s.01 3.5.07 4.73c.04.96.2 1.48.34 1.82.18.46.39.78.74 1.13.35.35.67.56 1.13.74.34.14.86.3 1.82.34 1.23.06 1.58.07 4.73.07s3.5-.01 4.73-.07c.96-.04 1.48-.2 1.82-.34.46-.18.78-.39 1.13-.74.35-.35.56-.67.74-1.13.14-.34.3-.86.34-1.82.06-1.23.07-1.58.07-4.73s-.01-3.5-.07-4.73c-.04-.96-.2-1.48-.34-1.82a3 3 0 0 0-.74-1.13 3 3 0 0 0-1.13-.74c-.34-.14-.86-.3-1.82-.34-1.23-.06-1.58-.07-4.73-.07zm0 3.68a5.16 5.16 0 1 1 0 10.32 5.16 5.16 0 0 1 0-10.32zm0 8.5a3.34 3.34 0 1 0 0-6.68 3.34 3.34 0 0 0 0 6.68zm6.57-8.71a1.2 1.2 0 1 1-2.4 0 1.2 1.2 0 0 1 2.4 0z"/></svg>
+          </span>
+          <span class="link-text">إنستغرام<span class="link-sub">تابعونا وشوفوا أعمالنا</span></span>
+          <span class="arrow">‹</span>
+        </a>
+
+        <a class="link" href="https://www.facebook.com/share/1ErgfoWeM2/" target="_blank" rel="noopener">
+          <span class="icon fb">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 22v-8.5H16l.5-3.5h-3V7.7c0-1 .3-1.7 1.7-1.7H16.5V2.8c-.3 0-1.3-.1-2.4-.1-2.4 0-4.1 1.5-4.1 4.2V10H7.5v3.5H10V22h3.5z"/></svg>
+          </span>
+          <span class="link-text">فيسبوك<span class="link-sub">صفحتنا الرسمية</span></span>
+          <span class="arrow">‹</span>
+        </a>
+      </div>
+
+    </div>
+
+    <p class="footer-note">ALFAIHAA PRINTING </p>
+  </div>
+
+</body>
+</html>
